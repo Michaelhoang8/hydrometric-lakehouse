@@ -1,0 +1,63 @@
+{
+  "release": "2026-10-19",
+  "retrieved_at_utc": "2026-11-29T05:16:52Z",
+  "source_url": "https://collaboration.cmc.ec.gc.ca/cmc/hydrometrics/www/Hydat_sqlite3_20261019.zip",
+  "archive_bytes": 279999388,
+  "archive_sha256": "644d0b262963a0dd48ac25cd960d3194f02d993eed9aba8cf84f99523c602ed4",
+  "sqlite_bytes": 1302107136,
+  "sqlite_sha256": "a2c84de258187fb91645beea56b954c4b7bd363786660c21bf48b78cb7ec315a",
+  "http_last_modified": "Thu, 29 Oct 2026 11:49:11 GMT",
+  "http_etag": "\"10b0739c-65ef9449c766a\"",
+  "sqlite_version": [
+    {
+      "Version": "1.0",
+      "Date": "2026-10-19 07:27:03.999"
+    }
+  ],
+  "selection_sql": "SELECT f.* FROM DLY_FLOWS f JOIN STATIONS s USING (STATION_NUMBER)\nWHERE s.PROV_TERR_STATE_LOC = 'AB' AND f.YEAR BETWEEN 2020 AND 2024\nORDER BY f.STATION_NUMBER, f.YEAR, f.MONTH",
+  "station_count": 390,
+  "monthly_rows": 18321,
+  "station_sha256": "f97c55737857aa8b7fab9de113032bb369d1c02a4cff0a936cbd0871bc7b08ae",
+  "symbols_sha256": "0f65242de5b8c5b14dbb013e2cf8b2366b4d32c03423fe53cf2ce9d6d7a25355",
+  "files": [
+    {
+      "path": "data/monthly-2020.jsonl.gz",
+      "sha256": "d399dce06d71d821aae53b7a331025ea639c966bc0b3ccf5d0a3583c0062e640",
+      "uncompressed_sha256": "9a2d6f9b141d57bb17c061eb1acc8701257a0e15ca9bc5251624186b4812d05e",
+      "monthly_rows": 3713,
+      "calendar_days": 113284
+    },
+    {
+      "path": "data/monthly-2021.jsonl.gz",
+      "sha256": "ce4ee3af39197b8ecd60be216fe9d3c30dd578c6ffb9bfff7e73a4bb08697832",
+      "uncompressed_sha256": "367cefb3f045e7d6693092c85e72f073b32252e87d4d7f0ee758219fc42e21af",
+      "monthly_rows": 3717,
+      "calendar_days": 113170
+    },
+    {
+      "path": "data/monthly-2022.jsonl.gz",
+      "sha256": "83d7a5f514f5df53a43fd01197bef4d1e408944b7e4739b74750bd9459fb394c",
+      "uncompressed_sha256": "d1f47a20052dd4e9ef06cb8b76960730f09bed6e6c725aba1ff9a52683ea3052",
+      "monthly_rows": 3599,
+      "calendar_days": 109719
+    },
+    {
+      "path": "data/monthly-2023.jsonl.gz",
+      "sha256": "a9547f7d49663538b76023f1e32795a6733128573a6b7e3fd7b2b8b7896cc0a2",
+      "uncompressed_sha256": "62d388dd5372733abd3c5d5be42bf5f85d89979924922773f3aad94fcb945b22",
+      "monthly_rows": 3662,
+      "calendar_days": 111617
+    },
+    {
+      "path": "data/monthly-2024.jsonl.gz",
+      "sha256": "a412a94ff4aed57343bb65a5db29e074a5b0d5653a964f3a4e6356fac9623bed",
+      "uncompressed_sha256": "9d3767f737186a86ecb334668dd5f4156839a9c08282f3577a579e97dd9e9ed8",
+      "monthly_rows": 3630,
+      "calendar_days": 110860
+    }
+  ],
+  "licence": "Open Government Licence – Canada",
+  "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+  "catalogue_url": "https://open.canada.ca/data/en/dataset/1ee9e14d-0814-5201-a3be-705809d8ee0e",
+  "attribution": "Contains information licensed under the Open Government Licence – Canada."
+}

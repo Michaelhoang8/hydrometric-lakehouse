@@ -1,0 +1,27 @@
+[
+  {
+    "SYMBOL_ID": "A",
+    "SYMBOL_EN": "Partial Day",
+    "SYMBOL_FR": "Journée incomplète"
+  },
+  {
+    "SYMBOL_ID": "B",
+    "SYMBOL_EN": "Ice Conditions",
+    "SYMBOL_FR": "Conditions à glace"
+  },
+  {
+    "SYMBOL_ID": "D",
+    "SYMBOL_EN": "Dry",
+    "SYMBOL_FR": "Sec"
+  },
+  {
+    "SYMBOL_ID": "E",
+    "SYMBOL_EN": "Estimated",
+    "SYMBOL_FR": "Estimé"
+  },
+  {
+    "SYMBOL_ID": "S",
+    "SYMBOL_EN": "Sample(s) collected this day",
+    "SYMBOL_FR": "échantillons prélevés ce jour-là"
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "completed_at_utc": "2026-11-29T05:48:06.838572+00:00",
+  "local_validation_passed": true,
+  "github_ci_status": "Not claimed; root will publish and verify the workflow.",
+  "python_tests": 19,
+  "full_spark_checks": 15,
+  "small_spark_checks": 15,
+  "browser_checks": 26,
+  "fresh_spark_processes": 4,
+  "unclean_exit_boundaries": 3,
+  "full_daily_rows": 558650,
+  "monthly_groups": 18321,
+  "full_canonical_row_sha256": "940b9d0c5bd0db12ea1ce188d305dfa175cb4e900b9d841152cac974194ecee8",
+  "source_reextraction_hashes_match": true,
+  "evidence_sha256": {
+    "data/manifest.json": "9c219112ddca03ebef9f8fc65efa608432d13914ddcbe496c4dea42ebad23e67",
+    "reports/current.json": "f7c0be1017fad298d139779cf53becf59c49a72da284c05a23ec794afc571326",
+    "reports/bundles/20261129T054307Z-b38101/inventory.json": "db5fc26ec5fc1eec1205a181a674a545a7fb88f00b5a869741df803cf2e24adf",
+    "reports/small-run.json": "abfe84f7a345f17d0b5c8965bf54f0559befe58b203267eb19ab73d48c3b6fa2",
+    "reports/process-recovery.json": "852e5391c8c5e784976ed2531914b856a222c78b2df35cb688fa5af91c513692",
+    "reports/browser-checks.json": "de52adc948f95478df866eeac995dbd4fabc924fac8e040230b462258d539bb2"
+  },
+  "media": [
+    {
+      "path": "docs/screenshots/bow-river-record.png",
+      "bytes": 147244,
+      "sha256": "762965667096e42e3c909ba891d5ff5ebd23b821c27fe7a4d7a7dab569110ac5"
+    },
+    {
+      "path": "docs/screenshots/mobile-evidence.png",
+      "bytes": 115031,
+      "sha256": "e802ae4ab18ea43a869230acc3f2c6e442a8d0822d106c7ebc18a5d59d3b4f1f"
+    },
+    {
+      "path": "docs/screenshots/mobile-record.png",
+      "bytes": 78466,
+      "sha256": "72c5d20a946e65ab8b1a9dcbac0ea8d4ccb19780278173bf5681d86dc4b94376"
+    },
+    {
+      "path": "docs/screenshots/single-year-detail.png",
+      "bytes": 125571,
+      "sha256": "0e37df5425ba693e14163bc8c3c477ed5b7bdd81cbc8d87cdb9d163938d326fa"
+    },
+    {
+      "path": "docs/screenshots/snapshot-review.png",
+      "bytes": 119978,
+      "sha256": "613a62d3e8b67391d0cbccfa357f51040b3b83210e682e14e0c4920261521a8e"
+    },
+    {
+      "path": "docs/screenshots/source-gaps.png",
+      "bytes": 85575,
+      "sha256": "53f2ccbe316422801f3eecff1459770394777410850ce51cd6fa69ff856af804"
+    },
+    {
+      "path": "docs/screenshots/source-method.png",
+      "bytes": 87205,
+      "sha256": "7d11ad1ec314c32fac897da95d26a63850e7aad0cfe9e4c5036cab2a628af250"
+    },
+    {
+      "path": "docs/recordings/station-and-snapshot-walkthrough.mp4",
+      "bytes": 875160,
+      "sha256": "87d9ddb506b0931bb66560243455fe89d64df8245bec5a231fb086d837c31a66"
+    }
+  ],
+  "recording_probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1500,
+        "height": 1080
+      }
+    ],
+    "format": {
+      "duration": "13.400000",
+      "size": "875160"
+    }
+  },
+  "code_sha256": {
+    ".github/workflows/verify.yml": "e4f9d80d0e683ce643c7679ecfedea3eb57e2ab3362beaf7e64ae79c5d1d6108",
+    "lakehouse/__init__.py": "ec70ac260f84c0acba23d8cb47359ea79f4571ce0552e8776078a741ab952978",
+    "lakehouse/build.py": "632afa7cbc2d0be12e60685321e7f5c6488b4c0e06d04756f635624e61211716",
+    "lakehouse/contracts.py": "c87a85975248734eb6fb6f930e07a6747888ca90a4c8169d56ae324904921f45",
+    "lakehouse/engine.py": "41c34dececd18c7da44224925c4fd0816af155aad751a5cce8e71c690ce54bdd",
+    "lakehouse/reference.py": "eddc50687131093092a8d78c2f8ce0aa47b20191ce818306dbc2204e1657e531",
+    "lakehouse/serve.py": "ec4de45642e8f0d51fd2ddad5deb938d930f25a7b0158f613d65238d790e5be4",
+    "lakehouse/source.py": "1db54e304e7e271a21e1f13b8c672037b4294bab80241c6b91ef7596faa4938f",
+    "pyproject.toml": "13fd4b2269ed41eda57167264269c83c1e4c5363b8c05ee13cb8650cd4a3e35e",
+    "requirements-dev.txt": "6291cde9769b4d04ccc84bf7a9cb463416cf613449264206e0f8642bda20502c",
+    "run.py": "d16b4e4e06794d6b0932a126d0d60859cdc6654c770de96e4ba633820698f6be",
+    "scripts/browser_check.py": "419a313cf115422c72ec296eb6a6c101889c8ee370ca14164626558d8a0b0da6",
+    "scripts/check_report.py": "5dd1a058b63117fca1ae174b6c81d569c89a7339d08e321526a63897e92fe64b",
+    "scripts/execute.py": "d5e2f133e674930ab513bc19cadc966c4131d8c6b9a4009df3d7c5a39035cc88",
+    "scripts/restart.py": "7baf69907ee1c68179843e9a3b5acf5b692940f333de3b7bbb2e367c4a3d676b",
+    "tests/test_contracts.py": "4ba8da59d8934f4f21db4ef7e91d2030aae53809d1338203e5b831c2611edec1",
+    "tests/test_reports.py": "f171f64140cfb88685734090b9d116e9b9dab5cd0146c8e3a7d2e0b33aa05c00",
+    "ui/app.js": "f1fff7be07f75629710954c3b8eb062ceb30b6b85521dbf42e1f837895261e23",
+    "ui/index.html": "50eb6793fa326a4f35809b8525f93e433946b0fbfa6868fe1c5805f51f21709a",
+    "ui/style.css": "ddc01549fcbd5bb6f28ee82cf3e4e7a0914a35c4453629a75c83a7d7cbccacc4"
+  },
+  "ruff_check": "passed",
+  "ruff_format": "passed"
+}

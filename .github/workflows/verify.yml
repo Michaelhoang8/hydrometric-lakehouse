@@ -1,0 +1,38 @@
+name: Verify hydrometric lakehouse
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned review tools
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - name: Source contracts and report integrity
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/check_report.py
+          python -m ruff check lakehouse scripts tests run.py
+          python -m ruff format --check lakehouse scripts tests run.py
+      - name: Actual offline Spark and Iceberg workflow
+        run: python run.py verify
+      - name: Fresh-process interruption and writer-lock tests
+        run: python run.py recovery
+      - name: Browser interactions against full frozen report
+        run: python scripts/browser_check.py
+      - name: Retain execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lakehouse-verification
+          path: |
+            reports/process-recovery.json
+            reports/browser-checks.json
+            runtime/*/report/run.json

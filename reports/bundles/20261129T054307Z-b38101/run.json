@@ -1,0 +1,801 @@
+{
+  "run_id": "20261129T054307Z-b38101",
+  "completed_at_utc": "2026-11-29T05:44:06.159479+00:00",
+  "scope": "all-Alberta-flow-stations-2020-2024",
+  "elapsed_seconds": 57.955,
+  "spark_version": "3.5.7",
+  "iceberg_version": "1.10.0",
+  "python_version": "3.8.10",
+  "cpu_limit": 2,
+  "driver_heap": "1536m",
+  "container_memory_limit": "4g",
+  "network_during_execution": "none",
+  "source_manifest_sha256": "9c219112ddca03ebef9f8fc65efa608432d13914ddcbe496c4dea42ebad23e67",
+  "station_count": 390,
+  "monthly_source_rows": 18321,
+  "counts": {
+    "row_sha256": "940b9d0c5bd0db12ea1ce188d305dfa175cb4e900b9d841152cac974194ecee8",
+    "daily_rows": 558650,
+    "missing": 20350,
+    "negative": 6,
+    "symbol_unflagged": 363576,
+    "observed": 538300,
+    "symbol_B": 161333,
+    "symbol_A": 2921,
+    "symbol_E": 30820
+  },
+  "checks": [
+    {
+      "name": "empty bootstrap snapshot",
+      "passed": true
+    },
+    {
+      "name": "failure after stage leaves main unchanged",
+      "passed": true,
+      "detail": "Injected process failure after staged data commit"
+    },
+    {
+      "name": "recovered staged batch and idempotent replay",
+      "passed": true
+    },
+    {
+      "name": "same batch id rejects changed bytes",
+      "passed": true
+    },
+    {
+      "name": "rename preserves field id; added field reads null from old files",
+      "passed": true,
+      "field_id": 4
+    },
+    {
+      "name": "publication before acknowledgment recovers without duplicate rows",
+      "passed": true
+    },
+    {
+      "name": "partition evolution preserves existing files",
+      "passed": true
+    },
+    {
+      "name": "pinned snapshot reader remains stable across later publications",
+      "passed": true,
+      "rows": 4278
+    },
+    {
+      "name": "overlapping daily keys rejected on isolated branch",
+      "passed": true
+    },
+    {
+      "name": "duplicate monthly source keys rejected before write",
+      "passed": true
+    },
+    {
+      "name": "Iceberg fast-forward rejects divergent stale branch",
+      "passed": true
+    },
+    {
+      "name": "controlled correction, time travel and rollback",
+      "passed": true,
+      "fixture_snapshot_id": "5134186627188357952",
+      "authentic_snapshot_id": "4695102759403203959",
+      "station_id": "05AA004",
+      "date": "2020-02-26",
+      "authentic_value": 0.4009999930858612,
+      "fixture_value": 1.4009999930858612
+    },
+    {
+      "name": "real small-file compaction reduces data files",
+      "passed": true
+    },
+    {
+      "name": "all final daily values and lineage match independent Python expansion",
+      "passed": true,
+      "row_sha256": "940b9d0c5bd0db12ea1ce188d305dfa175cb4e900b9d841152cac974194ecee8",
+      "daily_rows": 558650,
+      "missing": 20350,
+      "negative": 6,
+      "symbol_unflagged": 363576,
+      "observed": 538300,
+      "symbol_B": 161333,
+      "symbol_A": 2921,
+      "symbol_E": 30820
+    },
+    {
+      "name": "observed-day monthly means reconcile independently",
+      "passed": true,
+      "monthly_groups_checked": 18321,
+      "maximum_absolute_mean_error_m3s": 1.7763568394002505e-15
+    }
+  ],
+  "batches": [
+    {
+      "batch_id": "2020-01",
+      "status": "published",
+      "base_snapshot_id": "2233233564898968232",
+      "snapshot_id": "8369031770152842806",
+      "sha256": "8982dc94dc68a62a9480a131a214b3cad885c7f56a6dc1373c5464239e0b5389",
+      "daily_rows_added": 4278,
+      "total_daily_rows": 4278
+    },
+    {
+      "batch_id": "2020-02",
+      "status": "published-before-acknowledgment",
+      "snapshot_id": "6931226161717211299",
+      "sha256": "0adfd1247a79a68e0aee717b9899f2c1e896bb18226acbe6e9f506fff9630bed",
+      "total_daily_rows": 11470
+    },
+    {
+      "batch_id": "2020-03",
+      "status": "published",
+      "base_snapshot_id": "6931226161717211299",
+      "snapshot_id": "8445844547931851336",
+      "sha256": "da88c45401f75a149d0f1e76a6c625150f82ba60b79cd576e0683bfab3ea3f1a",
+      "daily_rows_added": 10788,
+      "total_daily_rows": 22258
+    },
+    {
+      "batch_id": "2020-04",
+      "status": "published",
+      "base_snapshot_id": "8445844547931851336",
+      "snapshot_id": "8463242741361300532",
+      "sha256": "eca0f52df64a7725d084ed253bfb306d81e6ffc12608e856455f09ea054d4c2d",
+      "daily_rows_added": 11040,
+      "total_daily_rows": 33298
+    },
+    {
+      "batch_id": "2020-05",
+      "status": "published",
+      "base_snapshot_id": "8463242741361300532",
+      "snapshot_id": "8888857885277751026",
+      "sha256": "a42f0b9a4a2ad8e6e3461cbbef32753dd248e7ed54492816e709627155a7bd17",
+      "daily_rows_added": 11780,
+      "total_daily_rows": 45078
+    },
+    {
+      "batch_id": "2020-06",
+      "status": "published",
+      "base_snapshot_id": "8888857885277751026",
+      "snapshot_id": "3440710700142202621",
+      "sha256": "2e9cb7d9b1e2c71e97ef59d43b256219dbfe42c5d550b19fd1894bfdfb425898",
+      "daily_rows_added": 11400,
+      "total_daily_rows": 56478
+    },
+    {
+      "batch_id": "2020-07",
+      "status": "published",
+      "base_snapshot_id": "3440710700142202621",
+      "snapshot_id": "5942629371726724970",
+      "sha256": "98587ebf9021ef3459de1de153f8116503a9314d55d44dd53de69cdf6984e2f9",
+      "daily_rows_added": 11780,
+      "total_daily_rows": 68258
+    },
+    {
+      "batch_id": "2020-08",
+      "status": "published",
+      "base_snapshot_id": "5942629371726724970",
+      "snapshot_id": "6304819861048073426",
+      "sha256": "b4c5bac65bf28c3c9a9d7b5da611eeda4cedd62da15fbb3ce46c1356535e0642",
+      "daily_rows_added": 11780,
+      "total_daily_rows": 80038
+    },
+    {
+      "batch_id": "2020-09",
+      "status": "published",
+      "base_snapshot_id": "6304819861048073426",
+      "snapshot_id": "3843386533243170188",
+      "sha256": "a920975d745290b5345baee9b770a9badfb349dd78ec92676b84d0b80ab79b2e",
+      "daily_rows_added": 11400,
+      "total_daily_rows": 91438
+    },
+    {
+      "batch_id": "2020-10",
+      "status": "published",
+      "base_snapshot_id": "3843386533243170188",
+      "snapshot_id": "5337078024110147042",
+      "sha256": "9c8b2a01ceed3c235848dd0eba1fd8ed687c6ef6dedd4bfaf70f84213c59fa27",
+      "daily_rows_added": 11780,
+      "total_daily_rows": 103218
+    },
+    {
+      "batch_id": "2020-11",
+      "status": "published",
+      "base_snapshot_id": "5337078024110147042",
+      "snapshot_id": "1508108208940804297",
+      "sha256": "4b11952c69d8451790b4e4939518056df2e0e752856047e6e68dc409be11e408",
+      "daily_rows_added": 5850,
+      "total_daily_rows": 109068
+    },
+    {
+      "batch_id": "2020-12",
+      "status": "published",
+      "base_snapshot_id": "1508108208940804297",
+      "snapshot_id": "967990896587293386",
+      "sha256": "84fe6eaaaede76e43d25f2dc3bc7d80fe84960f7620d42e9dbd09b8c3e25c2cd",
+      "daily_rows_added": 4216,
+      "total_daily_rows": 113284
+    },
+    {
+      "batch_id": "2021",
+      "status": "published",
+      "base_snapshot_id": "967990896587293386",
+      "snapshot_id": "6145171562844215317",
+      "sha256": "367cefb3f045e7d6693092c85e72f073b32252e87d4d7f0ee758219fc42e21af",
+      "daily_rows_added": 113170,
+      "total_daily_rows": 226454
+    },
+    {
+      "batch_id": "2022",
+      "status": "published",
+      "base_snapshot_id": "6145171562844215317",
+      "snapshot_id": "8234437469458528191",
+      "sha256": "d1f47a20052dd4e9ef06cb8b76960730f09bed6e6c725aba1ff9a52683ea3052",
+      "daily_rows_added": 109719,
+      "total_daily_rows": 336173
+    },
+    {
+      "batch_id": "2023",
+      "status": "published",
+      "base_snapshot_id": "8234437469458528191",
+      "snapshot_id": "7514306861430693775",
+      "sha256": "62d388dd5372733abd3c5d5be42bf5f85d89979924922773f3aad94fcb945b22",
+      "daily_rows_added": 111617,
+      "total_daily_rows": 447790
+    },
+    {
+      "batch_id": "2024",
+      "status": "published",
+      "base_snapshot_id": "7514306861430693775",
+      "snapshot_id": "4695102759403203959",
+      "sha256": "9d3767f737186a86ecb334668dd5f4156839a9c08282f3577a579e97dd9e9ed8",
+      "daily_rows_added": 110860,
+      "total_daily_rows": 558650
+    }
+  ],
+  "compaction": {
+    "before": [
+      {
+        "spec_id": 0,
+        "files": 14,
+        "records": 336173,
+        "bytes": 1094976
+      },
+      {
+        "spec_id": 1,
+        "files": 16,
+        "records": 222477,
+        "bytes": 822511
+      }
+    ],
+    "after": [
+      {
+        "spec_id": 0,
+        "files": 3,
+        "records": 336173,
+        "bytes": 972193
+      },
+      {
+        "spec_id": 1,
+        "files": 16,
+        "records": 222477,
+        "bytes": 822511
+      }
+    ],
+    "procedure": [
+      {
+        "rewritten_data_files_count": 12,
+        "added_data_files_count": 1,
+        "rewritten_bytes_count": 448079,
+        "failed_data_files_count": 0,
+        "removed_delete_files_count": 0
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "snapshot_id": "2233233564898968232",
+      "parent_id": null,
+      "operation": "append",
+      "summary": {
+        "changed-partition-count": "0",
+        "engine-version": "3.5.7",
+        "total-equality-deletes": "0",
+        "app-id": "local-1795930987675",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "ingest.bootstrap": "empty",
+        "total-files-size": "0",
+        "total-records": "0",
+        "total-data-files": "0"
+      }
+    },
+    {
+      "snapshot_id": "8369031770152842806",
+      "parent_id": "2233233564898968232",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "8982dc94dc68a62a9480a131a214b3cad885c7f56a6dc1373c5464239e0b5389",
+        "ingest.batch_id": "2020-01",
+        "app-id": "local-1795930987675",
+        "added-records": "4278",
+        "ingest.base": "2233233564898968232",
+        "total-records": "4278",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "20263",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "20263",
+        "total-data-files": "1"
+      }
+    },
+    {
+      "snapshot_id": "6931226161717211299",
+      "parent_id": "8369031770152842806",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "0adfd1247a79a68e0aee717b9899f2c1e896bb18226acbe6e9f506fff9630bed",
+        "ingest.batch_id": "2020-02",
+        "app-id": "local-1795930987675",
+        "added-records": "7192",
+        "ingest.base": "8369031770152842806",
+        "total-records": "11470",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "25677",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "45940",
+        "total-data-files": "2"
+      }
+    },
+    {
+      "snapshot_id": "8445844547931851336",
+      "parent_id": "6931226161717211299",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "da88c45401f75a149d0f1e76a6c625150f82ba60b79cd576e0683bfab3ea3f1a",
+        "ingest.batch_id": "2020-03",
+        "app-id": "local-1795930987675",
+        "added-records": "10788",
+        "ingest.base": "6931226161717211299",
+        "total-records": "22258",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "37394",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "83334",
+        "total-data-files": "3"
+      }
+    },
+    {
+      "snapshot_id": "8463242741361300532",
+      "parent_id": "8445844547931851336",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "eca0f52df64a7725d084ed253bfb306d81e6ffc12608e856455f09ea054d4c2d",
+        "ingest.batch_id": "2020-04",
+        "app-id": "local-1795930987675",
+        "added-records": "11040",
+        "ingest.base": "8445844547931851336",
+        "total-records": "33298",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "44289",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "127623",
+        "total-data-files": "4"
+      }
+    },
+    {
+      "snapshot_id": "8888857885277751026",
+      "parent_id": "8463242741361300532",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "a42f0b9a4a2ad8e6e3461cbbef32753dd248e7ed54492816e709627155a7bd17",
+        "ingest.batch_id": "2020-05",
+        "app-id": "local-1795930987675",
+        "added-records": "11780",
+        "ingest.base": "8463242741361300532",
+        "total-records": "45078",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "47753",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "175376",
+        "total-data-files": "5"
+      }
+    },
+    {
+      "snapshot_id": "3440710700142202621",
+      "parent_id": "8888857885277751026",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "2e9cb7d9b1e2c71e97ef59d43b256219dbfe42c5d550b19fd1894bfdfb425898",
+        "ingest.batch_id": "2020-06",
+        "app-id": "local-1795930987675",
+        "added-records": "11400",
+        "ingest.base": "8888857885277751026",
+        "total-records": "56478",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "46678",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "222054",
+        "total-data-files": "6"
+      }
+    },
+    {
+      "snapshot_id": "5942629371726724970",
+      "parent_id": "3440710700142202621",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "98587ebf9021ef3459de1de153f8116503a9314d55d44dd53de69cdf6984e2f9",
+        "ingest.batch_id": "2020-07",
+        "app-id": "local-1795930987675",
+        "added-records": "11780",
+        "ingest.base": "3440710700142202621",
+        "total-records": "68258",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "47396",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "269450",
+        "total-data-files": "7"
+      }
+    },
+    {
+      "snapshot_id": "6304819861048073426",
+      "parent_id": "5942629371726724970",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "b4c5bac65bf28c3c9a9d7b5da611eeda4cedd62da15fbb3ce46c1356535e0642",
+        "ingest.batch_id": "2020-08",
+        "app-id": "local-1795930987675",
+        "added-records": "11780",
+        "ingest.base": "5942629371726724970",
+        "total-records": "80038",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "45934",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "315384",
+        "total-data-files": "8"
+      }
+    },
+    {
+      "snapshot_id": "3843386533243170188",
+      "parent_id": "6304819861048073426",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "a920975d745290b5345baee9b770a9badfb349dd78ec92676b84d0b80ab79b2e",
+        "ingest.batch_id": "2020-09",
+        "app-id": "local-1795930987675",
+        "added-records": "11400",
+        "ingest.base": "6304819861048073426",
+        "total-records": "91438",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "43191",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "358575",
+        "total-data-files": "9"
+      }
+    },
+    {
+      "snapshot_id": "5337078024110147042",
+      "parent_id": "3843386533243170188",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "9c8b2a01ceed3c235848dd0eba1fd8ed687c6ef6dedd4bfaf70f84213c59fa27",
+        "ingest.batch_id": "2020-10",
+        "app-id": "local-1795930987675",
+        "added-records": "11780",
+        "ingest.base": "3843386533243170188",
+        "total-records": "103218",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "43989",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "402564",
+        "total-data-files": "10"
+      }
+    },
+    {
+      "snapshot_id": "1508108208940804297",
+      "parent_id": "5337078024110147042",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "4b11952c69d8451790b4e4939518056df2e0e752856047e6e68dc409be11e408",
+        "ingest.batch_id": "2020-11",
+        "app-id": "local-1795930987675",
+        "added-records": "5850",
+        "ingest.base": "5337078024110147042",
+        "total-records": "109068",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "24221",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "426785",
+        "total-data-files": "11"
+      }
+    },
+    {
+      "snapshot_id": "967990896587293386",
+      "parent_id": "1508108208940804297",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "84fe6eaaaede76e43d25f2dc3bc7d80fe84960f7620d42e9dbd09b8c3e25c2cd",
+        "ingest.batch_id": "2020-12",
+        "app-id": "local-1795930987675",
+        "added-records": "4216",
+        "ingest.base": "1508108208940804297",
+        "total-records": "113284",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "21294",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "448079",
+        "total-data-files": "12"
+      }
+    },
+    {
+      "snapshot_id": "6145171562844215317",
+      "parent_id": "967990896587293386",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "367cefb3f045e7d6693092c85e72f073b32252e87d4d7f0ee758219fc42e21af",
+        "ingest.batch_id": "2021",
+        "app-id": "local-1795930987675",
+        "added-records": "113170",
+        "ingest.base": "967990896587293386",
+        "total-records": "226454",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "327732",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "775811",
+        "total-data-files": "13"
+      }
+    },
+    {
+      "snapshot_id": "8234437469458528191",
+      "parent_id": "6145171562844215317",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "d1f47a20052dd4e9ef06cb8b76960730f09bed6e6c725aba1ff9a52683ea3052",
+        "ingest.batch_id": "2022",
+        "app-id": "local-1795930987675",
+        "added-records": "109719",
+        "ingest.base": "6145171562844215317",
+        "total-records": "336173",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "319165",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "1094976",
+        "total-data-files": "14"
+      }
+    },
+    {
+      "snapshot_id": "7514306861430693775",
+      "parent_id": "8234437469458528191",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "8",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "62d388dd5372733abd3c5d5be42bf5f85d89979924922773f3aad94fcb945b22",
+        "ingest.batch_id": "2023",
+        "app-id": "local-1795930987675",
+        "added-records": "111617",
+        "ingest.base": "8234437469458528191",
+        "total-records": "447790",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "8",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "411519",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "1506495",
+        "total-data-files": "22"
+      }
+    },
+    {
+      "snapshot_id": "4695102759403203959",
+      "parent_id": "7514306861430693775",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "8",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "9d3767f737186a86ecb334668dd5f4156839a9c08282f3577a579e97dd9e9ed8",
+        "ingest.batch_id": "2024",
+        "app-id": "local-1795930987675",
+        "added-records": "110860",
+        "ingest.base": "7514306861430693775",
+        "total-records": "558650",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "8",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "410992",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "1917487",
+        "total-data-files": "30"
+      }
+    },
+    {
+      "snapshot_id": "1260670985335629287",
+      "parent_id": "4695102759403203959",
+      "operation": "append",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "8",
+        "total-equality-deletes": "0",
+        "ingest.payload_sha256": "8982dc94dc68a62a9480a131a214b3cad885c7f56a6dc1373c5464239e0b5389",
+        "ingest.batch_id": "overlap-fixture",
+        "app-id": "local-1795930987675",
+        "added-records": "4278",
+        "ingest.base": "4695102759403203959",
+        "total-records": "562928",
+        "spark.app.id": "local-1795930987675",
+        "changed-partition-count": "8",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "45263",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "1962750",
+        "total-data-files": "38"
+      }
+    },
+    {
+      "snapshot_id": "5134186627188357952",
+      "parent_id": "4695102759403203959",
+      "operation": "overwrite",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "8",
+        "total-equality-deletes": "0",
+        "app-id": "local-1795930987675",
+        "added-records": "7192",
+        "deleted-data-files": "1",
+        "deleted-records": "7192",
+        "total-records": "558650",
+        "spark.app.id": "local-1795930987675",
+        "removed-files-size": "25677",
+        "changed-partition-count": "9",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "50382",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "1942192",
+        "total-data-files": "37"
+      }
+    },
+    {
+      "snapshot_id": "180109478818592593",
+      "parent_id": "4695102759403203959",
+      "operation": "replace",
+      "summary": {
+        "engine-version": "3.5.7",
+        "added-data-files": "1",
+        "total-equality-deletes": "0",
+        "app-id": "local-1795930987675",
+        "added-records": "113284",
+        "deleted-data-files": "12",
+        "deleted-records": "113284",
+        "total-records": "558650",
+        "removed-files-size": "448079",
+        "changed-partition-count": "1",
+        "engine-name": "spark",
+        "total-position-deletes": "0",
+        "added-files-size": "325296",
+        "total-delete-files": "0",
+        "iceberg-version": "Apache Iceberg 1.10.0 (commit 2114bf631e49af532d66e2ce148ee49dd1dd1f1f)",
+        "total-files-size": "1794704",
+        "total-data-files": "19"
+      }
+    }
+  ],
+  "final_snapshot_id": "180109478818592593",
+  "pruning": {
+    "planned_files": 1,
+    "planned_file_bytes": 51313,
+    "meaning": "Iceberg planFiles candidates; not measured bytes read",
+    "all_current_files": 19,
+    "predicate": "station_id = '05BH004' AND observed_date >= '2023-01-01' AND observed_date < '2024-01-01'"
+  },
+  "schema": "table {\n  1: station_id: required string\n  2: observed_date: required date\n  3: discharge_m3s: optional double\n  4: quality_symbol: optional string\n  5: source_row_sha256: required string\n  6: batch_id: required string\n  7: review_note: optional string\n}",
+  "limits": [
+    "Single historical source release; corrections and failures are controlled fixtures.",
+    "Coverage counts calendar slots, not station uptime.",
+    "No forecasting, flood risk, or province-wide summed flow."
+  ]
+}

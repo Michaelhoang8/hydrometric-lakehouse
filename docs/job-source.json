@@ -1,0 +1,35 @@
+{
+  "verified_at_utc": "2026-11-29T05:35:00Z",
+  "primary": {
+    "employer": "Clio",
+    "title": "Data Engineer, Platform",
+    "requisition": "REQ-5712",
+    "url": "https://www.clio.com/about/careers/job_posting-3-7382/",
+    "application_url": "https://clio.wd3.myworkdayjobs.com/ClioCareerSite/job/Calgary/Data-Engineer--Platform_REQ-5712",
+    "verification": "Official employer page returned the full current description, Calgary hub, Canada remote option and active Apply link. Employer careers search also listed the role. Workday is JavaScript-rendered; its detail API returned 429, so no API availability claim is made.",
+    "location": "Canada excluding Quebec; candidates local to Burnaby, Calgary or Toronto hubs attend twice weekly.",
+    "seniority": "Experience in software development and data engineering required; no numeric years or junior label stated. A technical project reference, not a claim that the applicant meets all requirements.",
+    "date_posted": null,
+    "date_note": "No exact calendar posting date on the employer page. Verification date is not a posting date.",
+    "summary": "Build batch and real-time ingestion and transformation pipelines into data lakes and warehouses. Use Python or another major language with SQL, Spark and related data tools. Apply data modelling, integrity checks, test design, analysis, validation and documentation. Prototype uncertain technical solutions and make datasets accessible to partner teams.",
+    "implemented_mapping": [
+      "Python and Spark SQL turn original monthly SQLite rows into a contracted daily table.",
+      "Actual Apache Iceberg provides lakehouse snapshots, branching, evolution, time travel and compaction.",
+      "Failure injection, replay, row-level conservation and independent aggregate checks demonstrate integrity and test design.",
+      "The station inspector makes retained records, missingness and publication evidence reviewable."
+    ],
+    "not_demonstrated": ["AWS operations", "Terraform", "Databricks deployment", "Airflow operations", "Kafka streaming", "Production scale or team ownership"]
+  },
+  "alternative_reviewed": {
+    "employer": "Robinhood",
+    "title": "Software Developer, Data Engineering",
+    "url": "https://job-boards.greenhouse.io/robinhood/jobs/5616144",
+    "official_api": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs/5616144?questions=true",
+    "location": "Toronto, Canada; office-based environment",
+    "seniority": "Body calls the role Senior Data Engineer; 4+ years with a bachelor’s degree or 2+ with a master’s degree.",
+    "api_updated_at": "2026-11-03T19:37:32-05:00",
+    "verification": "Official full posting and application fields available; public Greenhouse detail API returned the matching role and 18 application questions.",
+    "summary": "Build and evolve foundational datasets with Python, Spark and Airflow, improve upstream data generation and shared tooling, and design usable models for analytics consumers.",
+    "decision": "Clio is the primary reference because its Calgary location and non-numeric experience requirement better fit the requested portfolio targeting."
+  }
+}
