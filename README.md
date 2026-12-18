@@ -64,8 +64,6 @@ Missing months differ from null days inside a source month. Coverage is descript
 
 ## Job reference and design
 
-Built around the responsibilities of [Clio's Data Engineer, Platform posting](https://www.clio.com/about/careers/job_posting-3-7382/), verified on 29 November 2026: batch pipelines, Spark, Python/SQL, data lakes, data integrity and accessible datasets. The posting covers Canada excluding Quebec, with twice-weekly office attendance for local Calgary/Burnaby/Toronto candidates. It requires experience but states no numeric years or junior level. This is an independent portfolio project, not employer work or a claim to meet every qualification.
-
-[Job verification and mapping](docs/job-source.json) · [Architecture](docs/ARCHITECTURE.md) · [Measurement contract](docs/PROVENANCE.md) · [Runbook](docs/RUNBOOK.md) · [Interview guide](docs/INTERVIEW.md)
+[Architecture](docs/ARCHITECTURE.md) · [Measurement contract](docs/PROVENANCE.md) · [Runbook](docs/RUNBOOK.md)
 
 Code is MIT-licensed. Government data and third-party runtimes retain their own [licences and notices](THIRD_PARTY_NOTICES.md).

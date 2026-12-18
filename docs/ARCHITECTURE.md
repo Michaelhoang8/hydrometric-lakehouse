@@ -17,7 +17,7 @@ flowchart LR
 
 ## Why this stack
 
-Clio's verified Data Engineer, Platform posting calls for Python/SQL, Spark, batch pipelines, data lakes, integrity checks and accessible analytical datasets. This project executes those responsibilities locally. Apache Iceberg makes schema identity, partition evolution, snapshots and publication boundaries testable. It is an open-source local lakehouse demonstration; AWS, Databricks, Kafka and Airflow are not claimed or stubbed.
+Apache Iceberg makes schema identity, partition evolution, snapshots and publication boundaries testable. It is an open-source local lakehouse demonstration; AWS, Databricks, Kafka and Airflow are not claimed or stubbed.
 
 The pinned official Apache Spark 3.5.7 Linux/amd64 image includes Java 11 and its Python runtime; `run.json` records the actual Python version. The Iceberg 1.10.0 Spark 3.5 / Scala 2.12 runtime JAR is pinned by SHA-256. Docker limits each run to two CPUs and 4 GiB; Spark uses `local[2]`, two shuffle partitions and a 1536 MiB driver heap. Container execution has `--network=none`. Dependency acquisition is a separate online step. This is distributed-engine execution in one local process, not a multi-node scalability benchmark.
 

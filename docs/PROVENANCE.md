@@ -2,7 +2,7 @@
 
 **Publisher:** Environment and Climate Change Canada, National Hydrological Service. [Historical Hydrometric Data catalogue](https://open.canada.ca/data/en/dataset/1ee9e14d-0814-5201-a3be-705809d8ee0e), [official downloads](https://collaboration.cmc.ec.gc.ca/cmc/hydrometrics/www/), [publisher overview](https://www.canada.ca/en/environment-climate-change/services/water-overview/quantity/national-hydrological-service/data-tools.html).
 
-Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). `publisher-catalogue.json` preserves the official catalogue's licence identifier and URL. The project is independent and is not endorsed by the publisher or the employer whose posting motivated it.
+Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). `publisher-catalogue.json` preserves the official catalogue's licence identifier and URL.
 
 ## Exact release
 
