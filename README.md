@@ -62,7 +62,7 @@ Data is from Environment and Climate Change Canada's **HYDAT SQLite release date
 
 Missing months differ from null days inside a source month. Coverage is descriptive, **not station uptime**. Monthly means use observed days only. Flags and negative values are retained. The project makes no flood forecast, water-safety, cross-station total-flow, or production-scale claim. It uses one authentic historical release; corrections and failure cases are explicitly controlled fixtures and are absent from the final displayed measurements.
 
-## Job reference and design
+## Design and licensing
 
 [Architecture](docs/ARCHITECTURE.md) · [Measurement contract](docs/PROVENANCE.md) · [Runbook](docs/RUNBOOK.md)
 
