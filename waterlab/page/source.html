@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Not detected</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 2h14v3h-2v20a5 5 0 0 1-10 0V5H9z' fill='%235b2a86'/%3E%3Cpath d='M13 14h6v11a3 3 0 0 1-6 0z' fill='%23ff6f91'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Title;src:url(data:font/woff2;base64,@@TITLE@@) format("woff2");font-weight:200 900}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:200 1000}
+:root{--violet:#e7dcf6;--ink:#2c1250;--soft:#69528c;--acid:#e0265b;--base:#2559d6;--paper:#f7f2fd;--line:#2c125026}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 18px/1.5 Text,"Segoe UI",sans-serif;background:var(--violet)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--base);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+header.wrap{padding-top:54px}
+h1{font:640 clamp(36px,5.5vw,82px)/1.02 Title,sans-serif;letter-spacing:-.045em;margin:0;max-width:14ch}
+h1 q{quotes:"“" "”"}
+.lead{font-size:20px;max-width:62ch;margin:20px 0 0}
+#pick{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 6px}
+#pick button{background:none;border:2px solid var(--ink);border-radius:999px;padding:7px 18px;font-weight:700}
+#pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+#plot{width:100%;height:auto;display:block}
+#plot text{font-size:16px;fill:var(--soft)}
+.told{display:grid;grid-template-columns:1.5fr 1fr;gap:20px 56px;align-items:start;margin:6px 0 70px}
+#big{font:620 clamp(24px,2.8vw,38px)/1.16 Title,sans-serif;letter-spacing:-.035em;margin:0}
+.key{margin:0;display:grid;gap:8px;color:var(--soft)}
+.key span{display:flex;gap:12px;align-items:center}.key svg{width:44px;height:22px;flex:none}
+.checks{background:var(--paper);padding-top:70px;padding-bottom:76px}
+h2{font:620 clamp(26px,3.1vw,44px)/1.1 Title,sans-serif;letter-spacing:-.04em;margin:0 0 14px;max-width:20ch}
+.checks p,.pairs p{max-width:64ch;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:20px 50px;margin-top:30px}
+#list{display:grid;align-content:start}
+#list button{display:grid;grid-template-columns:74px 1fr;gap:4px 14px;align-items:baseline;text-align:left;background:none;border:0;border-top:2px solid var(--line);padding:12px 10px 11px;line-height:1.3}
+#list b{font:620 22px/1 Title,sans-serif;letter-spacing:-.05em;text-align:right}
+#list button[aria-pressed=true]{background:var(--ink);color:#fff;border-radius:10px;border-color:transparent}
+#show h3{font-size:24px;font-weight:800;margin:0 0 6px;line-height:1.2}
+#show table{border-collapse:collapse;width:100%;margin-top:18px;font-size:16.5px}
+#show th{text-align:left;font-weight:700;color:var(--soft);padding:6px 14px 6px 0}
+#show td{border-top:1.5px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}
+#show td:first-child{white-space:nowrap}#show td:last-child{color:var(--acid);font-weight:600}
+.pairs{padding-top:76px;padding-bottom:80px}
+.pairs .in{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:center}
+#dup{width:100%;height:auto}#dup text{font-size:15.5px;fill:var(--ink)}
+.fine{font-size:15.5px;color:var(--soft);padding-bottom:60px}.fine p{max-width:100ch;margin:0 0 10px}.fine a{color:var(--base)}
+@media(max-width:900px){.told,.grid,.pairs .in{grid-template-columns:1fr}#plot text{font-size:26px}#dup text{font-size:24px}#show{overflow-x:auto}#show table{min-width:560px}h1{font-size:36px}header.wrap{padding-top:34px}}
+</style>
+</head>
+<body>
+<header class="wrap"><h1><q>Not detected</q> does not mean safe</h1>
+<p class="lead" id="lead"></p>
+<div id="pick" role="group" aria-label="Substance"></div></header>
+<main>
+<div class="wrap"><svg id="plot" role="img" aria-label="Every result for the chosen substance on a scale of concentration"></svg>
+<div class="told"><p id="big" role="status"></p><p class="key" id="key"></p></div></div>
+<section class="checks"><div class="wrap"><h2 id="ch"></h2><p>Before lab results go into a report, someone has to ask whether each one can be believed. Pick a check to see real records that failed it.</p>
+<div class="grid"><div id="list" role="group" aria-label="Checks"></div><div id="show" aria-live="polite"></div></div></div></section>
+<section class="pairs wrap"><div class="in"><div><h2>Two bottles, same water, different answers</h2><p>Crews sometimes fill a second bottle at the same spot and moment. The gap between the two shows how much of any change is only noise.</p><p id="dupsay"></p></div><svg id="dup" role="img" aria-label="Gap between paired bottles for each substance"></svg></div></section>
+<section class="fine wrap"><p id="src"></p><p>Guidelines are the U.S. EPA's criteria for aquatic life in fresh water under long exposure. Cadmium, lead, nickel and zinc are shown for a hardness of 100 mg/L, and the criteria for most metals apply to the dissolved part, so this page is a screen and not a verdict on any river. A failed check means “look again”, not “wrong”.</p></section>
+</main>
+<script>
+const D=@@DATA@@;
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e};
+const num=v=>v.toLocaleString('en-CA',{maximumFractionDigits:v<1?3:1}),small=()=>innerWidth<=900;
+const amount=v=>v>=1000?`${num(v/1000)} mg/L`:`${num(v)} µg/L`;
+let now=D.metals[0],check='blind';
+$('lead').textContent=`A lab test can only see down to a certain amount. If that amount is higher than the level that can harm fish, “not detected” tells you nothing. These are ${D.total.toLocaleString('en-CA')} real water results from ${D.places.toLocaleString('en-CA')} places.`;
+// A steady scatter, so a point stays put when the page redraws.
+const jitter=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
+function plot(){const s=$('plot'),w=small()?760:1240,h=small()?620:430,L=8,R=w-8;s.replaceChildren();s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const vs=now.points.map(p=>p[1]),lo=Math.floor(Math.log10(Math.min(...vs,now.guideline/20))),hi=Math.ceil(Math.log10(Math.max(...vs,now.guideline*3)));
+  const X=v=>L+(Math.log10(v)-lo)/(hi-lo)*(R-L),G=X(now.guideline),top=54,mid=h*.5,bot=h-56;
+  const g=el(s,'linearGradient',{id:'lit',x1:0,x2:1});el(g,'stop',{offset:0,'stop-color':'#9db7ff'});el(g,'stop',{offset:Math.max(.02,(G-L)/(R-L)-.02),'stop-color':'#cdbdf3'});el(g,'stop',{offset:Math.min(.98,(G-L)/(R-L)+.02),'stop-color':'#ffb3c6'});el(g,'stop',{offset:1,'stop-color':'#ff6f91'});
+  el(s,'rect',{x:L,y:top,width:R-L,height:bot-top,rx:14,fill:'url(#lit)'});
+  for(let e=lo;e<=hi;e++){el(s,'path',{d:`M${X(10**e)} ${top}V${bot}`,stroke:'#2c1250','stroke-opacity':.12});if((e-lo)%Math.ceil((hi-lo)/(small()?4:7))==0)el(s,'text',{x:Math.max(L,Math.min(R,X(10**e))),y:h-24,'text-anchor':e==lo?'start':e==hi?'end':'middle'},amount(10**e))}
+  const t=(x,y,m,a)=>el(s,'text',{x,y,...a},m);
+  t(L+18,top+(small()?34:28),`Found, ${now.points.filter(p=>p[0]==1).length}`,{style:'fill:#2c1250;font-weight:800'});
+  t(L+18,mid+(small()?34:28),`Not detected, ${now.missed}`,{style:'fill:#2c1250;font-weight:800'});
+  el(s,'path',{d:`M${L} ${mid}H${R}`,stroke:'#2c1250','stroke-opacity':.3,'stroke-dasharray':'2 7'});
+  const y1=top+(small()?52:44),y2=mid+(small()?52:44),hh=mid-y1-12,h2=bot-y2-12;
+  now.points.forEach(([k,v],i)=>{const x=X(v),j=jitter(i+1);if(k==1)el(s,'circle',{cx:x,cy:y1+j*hh,r:small()?6:4.6,fill:v>now.guideline?'#e0265b':'#2559d6','fill-opacity':.62});
+    else{const y=y2+j*h2;el(s,'path',{d:`M${L} ${y}H${x}`,stroke:k==2?'#e0265b':'#2c1250','stroke-opacity':k==2?.2:.09,'stroke-width':1.6});el(s,'circle',{cx:x,cy:y,r:small()?6:4.6,fill:'#fff','fill-opacity':.8,stroke:k==2?'#e0265b':'#2c1250','stroke-width':1.8})}});
+  el(s,'path',{d:`M${G} ${top-14}V${bot+8}`,stroke:'#2c1250','stroke-width':3});
+  t(Math.max(small()?250:190,Math.min(R-(small()?250:190),G)),top-24,`Can harm fish over time above ${amount(now.guideline)}`,{'text-anchor':'middle',style:'fill:#2c1250;font-weight:800'});
+  const n=now.name.toLowerCase();$('big').textContent=now.blind>now.missed*.1?`${now.name} was “not detected” ${now.missed} times. In ${now.blind} of those, the test was too weak to see a harmful amount.`:now.blind?`${now.name} was “not detected” ${now.missed} times, and only ${now.blind} of those tests were too weak to see a harmful amount.`:`Every ${n} test was sharp enough. When it says “not detected”, the level really was below the guideline.`}
+$('key').innerHTML='<span><svg viewBox="0 0 44 22"><circle cx="13" cy="11" r="6" fill="#2559d6"/><circle cx="31" cy="11" r="6" fill="#e0265b"/></svg>Found, below or above the guideline</span><span><svg viewBox="0 0 44 22"><path d="M0 11H32" stroke="#2c1250" stroke-opacity=".4" stroke-width="2"/><circle cx="34" cy="11" r="6" fill="#fff" stroke="#2c1250" stroke-width="2"/></svg>Not detected: the real level is somewhere along the line</span><span><svg viewBox="0 0 44 22"><path d="M0 11H32" stroke="#e0265b" stroke-opacity=".5" stroke-width="2"/><circle cx="34" cy="11" r="6" fill="#fff" stroke="#e0265b" stroke-width="2"/></svg>Not detected, but the test could not have seen harm</span>';
+D.metals.sort((a,b)=>b.blind/b.missed-a.blind/a.missed);now=D.metals[0];
+D.metals.forEach(m=>{const b=document.createElement('button');b.textContent=m.name;b.setAttribute('aria-pressed',m==now);b.onclick=()=>{now=m;[...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x==b));plot()};$('pick').append(b)});
+const CHECKS={blind:['The test was too weak','“Not detected”, with a detection limit above the guideline.'],blank:['It may have come from the bottle',`Crews carry a bottle of clean water as a control. ${D.dirty} of ${D.blanks} of these controls had something in them. These samples held less than five times as much.`],twins:['Two bottles disagree','A second bottle from the same place and time differs by more than 20%.'],parts:['The part is bigger than the whole','More metal or nutrient dissolved in the water than in the water altogether.'],dates:['Tested before it was collected','Nearly all of these say the test was done on January 1, 1901, a placeholder nobody filled in.'],late:['It sat too long','Some substances break down or grow in the bottle, so each has a time limit.'],exact:['A guess written as a fact','The amount is under the test’s own limit, and nothing marks it as an estimate.'],repeated:['Sent twice','The same line appears again, which would count it double.']};
+$('ch').textContent=`${D.flagged.toLocaleString('en-CA')} results need a second look`;
+function show(){const [t,d]=CHECKS[check],box=$('show');box.innerHTML='<h3></h3><p></p><table><thead><tr><th>Collected</th><th>Substance</th><th>Reported</th><th>Problem</th></tr></thead><tbody></tbody></table>';box.querySelector('h3').textContent=t;box.querySelector('p').textContent=d;
+  D.examples[check].forEach(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.append(td)});box.querySelector('tbody').append(tr)})}
+Object.keys(CHECKS).sort((a,b)=>D.counts[b]-D.counts[a]).forEach(k=>{const b=document.createElement('button');b.innerHTML=`<b>${D.counts[k].toLocaleString('en-CA')}</b><span></span>`;b.lastChild.textContent=CHECKS[k][0];b.setAttribute('aria-pressed',k==check);b.onclick=()=>{check=k;[...$('list').children].forEach(x=>x.setAttribute('aria-pressed',x==b));show()};$('list').append(b)});
+function dup(){const s=$('dup'),w=small()?620:760,row=small()?58:38,L=small()?250:230,R=w-14;s.replaceChildren();const h=D.pairs.length*row+(small()?90:66);s.setAttribute('viewBox',`0 0 ${w} ${h}`);const X=g=>L+Math.min(g,100)/100*(R-L);
+  el(s,'rect',{x:X(20),y:6,width:R-X(20),height:D.pairs.length*row,fill:'#ff6f91','fill-opacity':.16});[0,20,50,100].forEach(v=>el(s,'text',{x:X(v),y:h-(small()?44:34),'text-anchor':v==100?'end':'middle'},v==100?'100%+':`${v}%`));el(s,'text',{x:(L+R)/2,y:h-8,'text-anchor':'middle',style:'fill:#69528c'},'Gap between the two bottles');
+  D.pairs.forEach(([n,g],i)=>{const y=6+(i+.5)*row;el(s,'text',{x:L-14,y:y+5,'text-anchor':'end'},n.replace(', corrected for pheophytin','').replace(', total','').replace('Total ','').replace(/^./,c=>c.toUpperCase()));g.forEach(v=>el(s,'circle',{cx:X(v),cy:y,r:small()?6.5:5,fill:v>20?'#e0265b':'#2559d6','fill-opacity':.28}));el(s,'path',{d:`M${X(g[g.length>>1])} ${y-row*.36}V${y+row*.36}`,stroke:'#2c1250','stroke-width':4})})}
+{const f=D.pairs[0],l=D.pairs.at(-1),m=x=>x[1][x[1].length>>1];$('dupsay').textContent=`${f[0].split(',')[0]} barely moves: half of its pairs agree within ${Math.max(1,Math.ceil(m(f)))}%. For ${l[0].toLowerCase()} the middle gap is ${Math.round(m(l))}%, so a small rise from one visit to the next proves nothing.`}
+$('src').innerHTML=`Results collected from ${D.from} to ${D.to} by U.S. states, tribes and agencies, from the Water Quality Portal through the EPA’s <a href="https://github.com/USEPA/EPATADA">EPATADA</a> package (CC0). It is a set of examples, not a survey. The EPA does not endorse this page.`;
+plot();show();dup();let was=small();addEventListener('resize',()=>{if(small()!=was){was=small();plot();dup()}});
+</script>
+</body>
+</html>

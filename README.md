@@ -1,5 +1,30 @@
 # Hydrometric lakehouse
 
+Two tools for official water records. One asks whether a lab result can be believed. The other builds a trustworthy history of river flow.
+
+## “Not detected” does not mean safe
+
+<p align="center"><img src="docs/screenshots/waterlab.webp" alt="Lab results for cadmium, lead and mercury, with the tests that were too weak to see harm marked in red" width="100%"></p>
+
+A lab test can only see down to a certain amount. If that amount is higher than the level that can harm fish, a result of “not detected” tells you nothing. **Download the repo and open [`waterlab/index.html`](waterlab/index.html) in a browser.** Nothing to install.
+
+It checks **44,351 real lab results** from 1,250 places in the United States, sent in by states, tribes and agencies.
+
+- **132 of 293.** Cadmium was “not detected” 293 times. In 132 of those the test could not have seen a harmful amount.
+- **Eight checks before anyone trusts a number.** Contaminated blanks, paired bottles that disagree, samples that sat too long, impossible dates, wrong totals, estimates written as facts, tests too weak to matter, and repeated lines. 3,627 results need a second look, and each says why.
+- **How big is noise?** Two bottles of the same water agree within 2% for alkalinity, but differ by 18% in a typical ammonia pair.
+
+<details>
+<summary>How it works, and its limits</summary>
+
+- [`waterlab/lab.py`](waterlab/lab.py) puts every value in the same unit and loads a relational database. Each check in [`checks.sql`](waterlab/checks.sql) is one readable SQL view.
+- `python -m waterlab.build` reruns everything in about a second, with only the Python standard library. The tests plant one known fault per check and compare three checks with a separate calculation.
+- Source: the EPA's [EPATADA](https://github.com/USEPA/EPATADA) package (CC0), from the Water Quality Portal. These are example files, not a survey of any river.
+- Guidelines are the EPA's long-term criteria for aquatic life. Cadmium, lead, nickel and zinc are at a hardness of 100 mg/L, and most metals criteria apply to the dissolved part. Treat a flag as “look again”, not “wrong”. The EPA does not endorse this project.
+</details>
+
+## River flow records
+
 A reproducible **Spark + Apache Iceberg** pipeline for official Canadian hydrometric records, with branch validation, recovery, schema evolution and a station-level review interface.
 
 The frozen source contains **18,321 monthly rows from 390 Alberta stations, 2020–2024**. Spark expands them into **558,650 daily slots**, preserving **538,300 observations**, **20,350 nulls**, original quality flags and six negative readings. Every final daily value is checked against an independent Python expansion of the source.

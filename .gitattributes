@@ -3,3 +3,6 @@
 *.png binary
 *.mp4 binary
 docs/publisher-catalogue.json -text
+*.webp binary
+*.woff2 binary
+waterlab/page/*-OFL.txt -text
