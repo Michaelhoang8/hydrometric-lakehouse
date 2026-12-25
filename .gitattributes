@@ -2,7 +2,8 @@
 *.gz binary
 *.png binary
 *.mp4 binary
-docs/publisher-catalogue.json -text
+data/publisher-catalogue.json -text
 *.webp binary
 *.woff2 binary
 waterlab/page/*-OFL.txt -text
+gaps/fonts/*-OFL.txt -text

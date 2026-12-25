@@ -19,15 +19,19 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python scripts/check_report.py
-          python -m ruff check lakehouse floodmark scripts tests run.py
-          python -m ruff format --check lakehouse floodmark scripts tests run.py
-      - name: Actual offline Spark and Iceberg workflow
+          python -m ruff check lakehouse floodmark gaps scripts tests run.py
+          python -m ruff format --check lakehouse floodmark gaps scripts tests run.py
+      - name: Load eight gauges with Spark and Iceberg, offline
         run: python run.py verify
-      - name: Fresh-process interruption and writer-lock tests
+      - name: Kill it at bad moments and recover
         run: python run.py recovery
-      - name: Browser interactions against full frozen report
+      - name: Fill in the missing days
+        run: |
+          node --test gaps/*.test.mjs
+          python gaps/browser_check.py
+      - name: Click through the river records
         run: python scripts/browser_check.py
-      - name: Retain execution evidence
+      - name: Keep the reports
         if: always()
         uses: actions/upload-artifact@v4
         with:

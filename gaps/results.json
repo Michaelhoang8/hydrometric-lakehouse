@@ -1,0 +1,58 @@
+{
+ "lengths": {
+  "1": {
+   "tests": 2147,
+   "line": 2.2,
+   "neighbour": 2.8,
+   "hold": 5.9,
+   "average": 60.8
+  },
+  "3": {
+   "tests": 2146,
+   "line": 5.8,
+   "neighbour": 6.2,
+   "hold": 12.2,
+   "average": 60.6
+  },
+  "7": {
+   "tests": 2106,
+   "line": 10,
+   "neighbour": 9.5,
+   "hold": 18.6,
+   "average": 64.4
+  },
+  "14": {
+   "tests": 2062,
+   "line": 17.9,
+   "neighbour": 15.6,
+   "hold": 31.2,
+   "average": 67
+  },
+  "30": {
+   "tests": 2008,
+   "line": 28.1,
+   "neighbour": 20.9,
+   "hold": 43.8,
+   "average": 68.8
+  },
+  "60": {
+   "tests": 1922,
+   "line": 42.5,
+   "neighbour": 29,
+   "hold": 62.3,
+   "average": 72.1
+  }
+ },
+ "peak": {
+  "years": 990,
+  "line": 53,
+  "neighbour": 84,
+  "average": 51
+ },
+ "real": {
+  "holes": 55,
+  "week": 31,
+  "longest": 56
+ },
+ "stations": 390
+}

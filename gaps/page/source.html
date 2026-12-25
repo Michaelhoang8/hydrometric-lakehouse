@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finish the river</title>
+<meta name="description" content="Part of a river's record is missing. Draw what you think happened, then see how the usual fixes do.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26L20 4l7 5-14 21H6z' fill='%231f6fe0'/%3E%3Cpath d='M6 26l7 4H6z' fill='%23123f86'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Daruma;src:url(data:font/woff2;base64,@@TITLE@@) format("woff2")}
+@font-face{font-family:Itim;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2")}
+:root{--blue:#1f6fe0;--sky:#8fd0ff;--green:#1f9a4c;--orange:#f0740c;--red:#e0342b;--purple:#7b3fb8;--ink:#26313b;--sun:#ffc61a}
+*{box-sizing:border-box}
+body{margin:0;background:#fcfcfa;color:var(--ink);font:21px/1.45 Itim,sans-serif}
+h1,h2,.big{font-family:Daruma,Itim,sans-serif;font-weight:400;line-height:1;margin:0}
+h2{font-size:clamp(36px,4.8vw,60px);color:var(--purple);margin-bottom:.3em}
+p{margin:0 0 .8em;max-width:62ch}
+a{color:#1557b8}
+:focus-visible{outline:4px solid var(--purple);outline-offset:4px;border-radius:6px}
+header{position:relative;height:clamp(300px,36vw,460px);overflow:hidden}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header div{position:relative;max-width:1100px;margin:0 auto;padding:clamp(28px,4.4vw,56px) 24px 0}
+h1{font-size:clamp(60px,10.5vw,142px);color:var(--ink)}
+header p{font-size:clamp(20px,2.1vw,26px);max-width:25em;margin-top:14px}
+main{max-width:1100px;margin:0 auto;padding:0 24px}
+section{padding-top:54px}
+.paper{position:relative;margin-top:18px}
+.paper svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#chart .hole{cursor:crosshair;touch-action:none}
+svg text{font-family:Itim,sans-serif;fill:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px}
+button{font:22px/1.1 Itim,sans-serif;color:#fff;background:#1a61c7;border:0;padding:13px 22px 14px;border-radius:14px 18px 12px 20px;cursor:pointer}
+button:hover:not(:disabled){background:#123f86}button:disabled{background:#d9dde1;color:#66707a;cursor:default}
+.plain{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}.plain:hover:not(:disabled){background:#fff3c4;color:var(--ink)}
+.plain[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+#say{font-size:24px;margin-top:16px;max-width:none}
+#say b{font-weight:400;font-family:Daruma;font-size:1.25em}
+.you{color:var(--red)}.real{color:#1557b8}.line{color:#a34d04}.near{color:#157a3a}
+.bars{margin-top:20px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:15.5rem minmax(0,1fr);gap:16px;align-items:center;line-height:1.15}
+.bar svg{width:100%;height:58px;display:block}
+textarea{width:100%;height:270px;font:17px/1.5 ui-monospace,Consolas,monospace;border:4px solid var(--ink);border-radius:14px 10px 18px 12px;padding:14px;background:#fff;color:var(--ink)}
+label{display:block;margin-bottom:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:16px}
+#fixes{list-style:none;padding:0;margin:0 0 16px}#fixes li{padding:10px 0;border-bottom:3px dotted #9aa6b0}#fixes b{font-weight:400;color:#157a3a}#fixes .left b{color:#b3231b}
+footer{background:#dff1ff;margin-top:80px;padding:44px 0 50px;font-size:19px}footer>div{max-width:1100px;margin:0 auto;padding:0 24px}footer h2{font-size:38px}footer p{max-width:80ch}
+@media(max-width:760px){body{font-size:20px}main,footer>div,header div{padding-left:16px;padding-right:16px}section{padding-top:44px}.two{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr);gap:2px}header{height:400px}#say{font-size:22px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wax" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+</defs></svg>
+<header><svg id="cover" viewBox="0 0 1400 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div><h1>Finish the river</h1><p>Part of the record is missing. Someone has to decide what goes there. Could be you.</p></div></header>
+<main>
+  <section style="padding-top:34px">
+    <h2 id="name" style="color:var(--blue)"></h2>
+    <p id="ask"></p>
+    <div class="paper"><svg id="chart" tabindex="0" role="application" aria-label="Draw the missing days. With a keyboard, left and right pick a day, up and down move your line."></svg></div>
+    <div class="row"><button id="check" type="button" disabled>What really happened?</button><button id="next" type="button" class="plain">Another river</button></div>
+    <p id="say" aria-live="polite"></p>
+  </section>
+  <section>
+    <h2>Don't use the average</h2>
+    <p>I hid real days from @@STATIONS@@ rivers and streams, @@TESTS@@ times, and filled each hole four ways. Filling in the usual amount for that date sounds sensible. It was off by about @@AVERAGE@@% a day.</p>
+    <p>For a hole up to a week long, a straight line is fine. After that, copy a river nearby that rises and falls with yours.</p>
+    <div class="row" id="lengths" role="group" aria-label="How long the hole is"></div>
+    <div class="bars" id="bars" aria-live="polite"></div>
+  </section>
+  <section>
+    <h2>A hole can swallow a flood</h2>
+    <p>A gauge can fail right when the water is wildest. So I put a two-week hole over the highest day of @@YEARS@@ river years. A straight line gave back @@PEAKLINE@@% of the flood. The river next door gave back @@PEAKNEAR@@%.</p>
+    <div class="paper"><svg id="flood" role="img" aria-label="The real flood at 100%, the nearby river's version at @@PEAKNEAR@@% and the straight line at @@PEAKLINE@@%"></svg></div>
+  </section>
+  <section>
+    <h2>Fix one of yours</h2>
+    <p>Paste rows from a spreadsheet with the blanks left in. If you have a second column that moves with the first, like a nearby river, a sister store or last year, put it at the end. Nothing leaves your computer.</p>
+    <div class="two"><div><label for="mine">Your numbers</label><textarea id="mine" spellcheck="false">@@SAMPLE@@</textarea></div>
+    <div><ul id="fixes" aria-live="polite"></ul><button id="save" type="button">Download it filled in</button><p style="margin-top:16px">Every filled day is marked, so nobody mistakes a guess for a reading. Holes longer than a week stay empty unless the second column can fill them.</p></div></div>
+  </section>
+</main>
+<footer><div>
+  <h2>Good to know</h2>
+  <p>“Off by” is the average distance from the true reading each day, as a share of it. The figures are for the middle river, so half did worse. The nearby river is the best match among the 12 closest gauges, judged only on days outside the hole.</p>
+  <p>Winter flow under ice is itself estimated by the people who keep the records, and it changes slowly, so all the methods look better there than they should. Days with almost no water are left out.</p>
+  <p>The records really do have holes: @@HOLES@@ of them in the middle of a season, the longest @@LONGEST@@ days. I haven't filled those in. Your drawing isn't saved.</p>
+  <p>Daily flow, 2020 to 2024: Water Survey of Canada, <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+</div></footer>
+<script>
+const RESULTS = @@RESULTS@@, PUZZLES = @@PUZZLES@@;
+@@CODE@@
+</script>
+</body>
+</html>

@@ -38,6 +38,8 @@ def server(port):
     content = load_bundle()
     for name in ["index.html", "app.js", "style.css"]:
         content["/" if name == "index.html" else "/" + name] = (ROOT / "ui" / name).read_bytes()
+    for font in (ROOT / "gaps/fonts").glob("*.woff2"):
+        content["/fonts/" + font.name] = font.read_bytes()
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -54,6 +56,8 @@ def server(port):
                 if path.endswith(".js")
                 else "text/css"
                 if path.endswith(".css")
+                else "font/woff2"
+                if path.endswith(".woff2")
                 else "text/html"
             )
             self.send_header("Content-Type", kind + "; charset=utf-8")
@@ -78,7 +82,7 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8851)
     args = parser.parse_args()
     http = server(args.port)
-    print(f"HYDAT review http://127.0.0.1:{args.port}", flush=True)
+    print(f"River records: http://127.0.0.1:{args.port}", flush=True)
     try:
         http.serve_forever()
     except KeyboardInterrupt:

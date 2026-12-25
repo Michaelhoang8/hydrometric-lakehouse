@@ -6,3 +6,6 @@ __pycache__/
 .ruff_cache/
 *.pyc
 work/
+reports/browser-checks.json
+reports/process-recovery.json
+reports/small-run.json
