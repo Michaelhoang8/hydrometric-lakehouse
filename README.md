@@ -1,6 +1,28 @@
 # Hydrometric lakehouse
 
-Two tools for official water records. One asks whether a lab result can be believed. The other builds a trustworthy history of river flow.
+Three tools for official water records. One shows how far to trust a “100-year flood”. One asks whether a lab result can be believed. The other builds a trustworthy history of river flow.
+
+## Once in 100 years?
+
+<p align="center"><img src="docs/screenshots/floodmark.webp" alt="A century of yearly floods on the Bow River in Calgary. The 2013 flood arrives, towers over the rest and pushes the 100-year line up. Then 100 houses, 26 of them flooded within 30 years" width="100%"></p>
+
+Bridges, dikes and basements are built around the “100-year flood”. It’s an estimate, and a single year can move it. **Download the repo and open [`floodmark/index.html`](floodmark/index.html) in a browser**, then let 2013 happen to the Bow River. Nothing to install.
+
+- **One year moved the line 22%.** From the records up to 2012, Calgary’s 100-year flood came out at 964 m³/s. Add 2013 and it’s 1,178. On the Elbow at Bragg Creek it rose 42%.
+- **The flood looked almost impossible beforehand.** The method put the 2013 flood on the Bow at about once in 2,100 years the day before it came, and once in 420 the day after.
+- **It isn’t a schedule.** Live 30 years at a 1-in-100 line and there’s a 26% chance of at least one flood.
+- **Still, the lines mostly hold.** Standing in each of 444 later years across six rivers and using only the past, the 1-in-50 line was beaten 9 times. It should be 9.
+
+<details>
+<summary>How it works, and its limits</summary>
+
+- [`floodmark/flood.py`](floodmark/flood.py) fits a generalized extreme value curve to each river’s yearly peaks using L-moments. The range around it comes from redrawing the record 1,000 times.
+- `python -m floodmark.build` reruns everything in under a minute with only the Python standard library.
+- The tests rebuild the moments from every pair and trio of years, solve the curve’s shape a second way, and compare 25 peaks with the daily records already in this repo.
+- The range is meant to catch the true value 9 times in 10. On made-up rivers with 100 years of records it managed about 84%, so read it as slightly too narrow.
+- Peaks are the highest daily average of each year. The top of a flood is higher. Dams change some of these rivers, and the method assumes the climate and the river stay the same. Rivers near each other flood together, so the 444 tries aren’t independent.
+- Source: Water Survey of Canada, [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), 1908 to 2024. The older peaks came through the open [tidyhydat](https://github.com/ropensci/tidyhydat) test database and the station files in [ForecastFloodImpact](https://github.com/DaveCasson/ForecastFloodImpact). Use local flood maps for real decisions.
+</details>
 
 ## “Not detected” does not mean safe
 

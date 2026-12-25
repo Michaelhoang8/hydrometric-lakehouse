@@ -4,4 +4,4 @@ The original HYDAT extracts, station metadata, symbols and derived measurement r
 
 Apache Spark 3.5.7 and Apache Iceberg 1.10.0 are Apache-2.0 projects. Their binaries are downloaded into ignored local caches and retain their bundled notices. The pinned Apache Spark image includes its own operating-system and runtime dependencies. Playwright (Apache-2.0) is used only for browser verification and recording. See `requirements-dev.txt` for the pinned test tool version.
 
-The application uses system fonts and hand-written SVG plots. No stock imagery, external fonts, paid APIs or generated pictures are required.
+The river-record application uses system fonts and hand-written SVG plots. The `floodmark` page bundles Saira and Atkinson Hyperlegible Next under the SIL Open Font License, with the licence texts in `floodmark/page`. No stock imagery, paid APIs or generated pictures are required.

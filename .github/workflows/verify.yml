@@ -19,8 +19,8 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python scripts/check_report.py
-          python -m ruff check lakehouse scripts tests run.py
-          python -m ruff format --check lakehouse scripts tests run.py
+          python -m ruff check lakehouse floodmark scripts tests run.py
+          python -m ruff format --check lakehouse floodmark scripts tests run.py
       - name: Actual offline Spark and Iceberg workflow
         run: python run.py verify
       - name: Fresh-process interruption and writer-lock tests

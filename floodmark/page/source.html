@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Once in 100 years?</title>
+<style>
+@font-face{font-family:Gauge;src:url(data:font/woff2;base64,@@TITLE@@) format("woff2");font-weight:100 900}
+@font-face{font-family:Plain;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:200 800}
+:root{--white:#f4f6f5;--ink:#14181b;--mud:#7b5836;--silt:#b8976d;--red:#c81e1e;--quiet:#4d565b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font:400 1.13rem/1.55 Plain,sans-serif}
+#staff{position:fixed;left:0;top:0;bottom:0;width:104px;background:#fff;border-right:3px solid var(--ink);overflow:hidden}
+#staff svg{position:absolute;inset:0;width:100%;height:100%}
+#staff i{position:absolute;left:0;right:0;bottom:0;height:5%;background:var(--mud);opacity:.82}
+main{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 90px}
+@media(min-width:1000px){main{margin-left:max(104px,calc((100vw - 1076px)/2))}}
+@media(max-width:999px){#staff{display:none}}
+h1,h2,.big{font-family:Gauge,sans-serif;font-weight:800;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(3.5rem,10.5vw,8.6rem);line-height:.88;padding-top:clamp(34px,6vw,76px)}
+h2{font-size:clamp(2.2rem,5vw,3.7rem);line-height:.98}
+p{max-width:62ch;margin:.95rem 0;text-wrap:pretty}
+.lead{font-size:1.3rem;max-width:52ch}
+section{padding:clamp(44px,6vw,84px) 0 0}
+button,select{font:600 1.08rem/1.2 Plain,sans-serif;min-height:50px;padding:12px 20px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+button.go{background:var(--ink);color:#fff}
+button:hover:not(:disabled){background:var(--mud);border-color:var(--mud);color:#fff}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:4px solid #1f6feb;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}
+canvas{display:block;width:100%}
+input[type=range]{width:100%;height:34px;accent-color:var(--mud);margin:0}
+label{font-weight:600}
+.says{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:center;margin-top:16px;min-height:7.2rem}
+.big{font-size:clamp(3rem,7vw,5.2rem);line-height:.95;color:var(--red);font-variant-numeric:tabular-nums}
+.big small{font-size:.32em;letter-spacing:0;color:var(--ink)}
+.says p{margin:0}
+.street{display:grid;grid-template-columns:repeat(20,1fr);gap:5px 4px;margin:22px 0 8px;border-bottom:5px solid var(--ink)}
+.street svg{width:100%;display:block}
+@media(max-width:640px){.street{grid-template-columns:repeat(10,1fr)}.says{grid-template-columns:1fr}}
+.tally{display:grid;gap:22px;margin:26px 0;max-width:900px}
+.tally div{position:relative}
+.tally b{display:block;font-weight:600}
+.tally .run{height:42px;background:#dfe4e2;margin-top:6px;position:relative}
+.tally .run i{position:absolute;left:0;top:0;bottom:0;background:var(--mud)}
+.tally .run u{position:absolute;top:-7px;bottom:-7px;width:5px;background:var(--ink)}
+footer{margin-top:clamp(50px,7vw,90px);border-top:3px solid var(--ink);padding-top:18px;color:var(--quiet);font-size:1rem}
+footer a{color:inherit}
+</style>
+<div id="staff" aria-hidden="true"><svg id="marks"></svg><i id="level"></i></div>
+<main>
+<header>
+<h1>Once in 100 years?</h1>
+<p class="lead">Cities build bridges, dikes and basements around the “100-year flood”. Nobody has 1,000 years of records, so it’s an estimate, and one wet week can change it.</p>
+</header>
+
+<section aria-labelledby="a">
+<h2 id="a">You are standing in <span id="yr">2012</span></h2>
+<p>Each bar is a year’s highest daily flow. The red line is the 100-year flood worked out from those years alone, and the pink band is how unsure that is. Let the next year happen.</p>
+<div class="row"><label for="river">River</label><select id="river"></select><button class="go" id="next">Let next year happen</button><button id="last">Jump to the end</button></div>
+<canvas id="chart" role="img"></canvas>
+<input id="when" type="range" aria-label="Last year you know about">
+<div class="says" aria-live="polite"><span class="big" id="now"></span><p id="talk"></p></div>
+</section>
+
+<section aria-labelledby="b">
+<h2 id="b">“Once in 100 years” is not a schedule</h2>
+<p>It means a 1 in 100 chance every single year. Here are 100 houses built right at a flood line. Choose the line and how long everyone stays.</p>
+<div class="row" id="lines" role="group" aria-label="Which flood line"></div>
+<label for="stay">Everyone stays <span id="stayed"></span></label>
+<input id="stay" type="range" min="1" max="80" value="30">
+<div class="street" id="street" aria-hidden="true"></div>
+<div class="says" aria-live="polite"><span class="big" id="wet"></span><p id="street-talk"></p></div>
+</section>
+
+<section aria-labelledby="c">
+<h2 id="c">So can you trust the line?</h2>
+<p id="trust"></p>
+<div class="tally" id="tally"></div>
+<p id="verdict"></p>
+</section>
+
+<footer>
+<p>Flows are highest daily averages from the Water Survey of Canada, under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. The very top of a flood is higher than its daily average. Dams upstream change some of these rivers, and this method assumes the past behaves like the future. For real decisions, use your local flood maps.</p>
+</footer>
+</main>
+<script type="module">
+const D=@@DATA@@;
+@@CODE@@
+</script>
+</html>
